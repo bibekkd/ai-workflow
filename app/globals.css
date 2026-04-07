@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f2e8;
+  --foreground: #211a14;
+  --card: #fffaf2;
+  --card-foreground: #211a14;
+  --muted: #ecdfca;
+  --muted-foreground: #6d5d4d;
+  --border: #dcc7a8;
+  --accent: #c76a2d;
+  --accent-foreground: #fffaf4;
+  --secondary: #14342b;
+  --secondary-foreground: #f8f2e8;
+  --ring: rgba(199, 106, 45, 0.35);
+  --chart-1: #c76a2d;
+  --chart-2: #14342b;
+  --chart-3: #e7a65b;
+  --chart-4: #5f7a74;
+  --chart-5: #8e3b2e;
+  --font-display:
+    "Avenir Next", "Segoe UI Variable Display", "Trebuchet MS", "Gill Sans", sans-serif;
+  --font-code:
+    "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-code);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 242, 0.92), rgba(248, 242, 232, 1)),
+    var(--background);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: transparent;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: rgba(199, 106, 45, 0.18);
+}
+
+.prose-muted {
+  color: var(--muted-foreground);
 }
